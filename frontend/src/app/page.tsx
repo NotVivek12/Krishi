@@ -23,8 +23,8 @@ export default function Dashboard() {
         ]);
         setHealth(healthData);
         setMetadata(metaData);
-      } catch (err: any) {
-        setError(err.message || "Failed to load backend data.");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to load backend data.");
       } finally {
         setLoading(false);
       }

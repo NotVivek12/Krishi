@@ -1,0 +1,18 @@
+{
+  "title": "State-level crop, soil and weather collection admission audit",
+  "source": "https://www.kaggle.com/datasets/anshumish/crop-yield-data-with-soil-and-weather-dataset",
+  "source_sha256": "c2ee9d6dfdd24215cbd61f0dbd1ed5110d101f4abcaa3110f02071c96bed94be",
+  "license_listed": "CC0: Public Domain",
+  "crop_rows": 19689,
+  "soil_state_rows": 30,
+  "weather_state_year_rows": 720,
+  "crop_year_min": 1997,
+  "crop_year_max": 2020,
+  "crop_rows_after_2015": 4285,
+  "pre_2016_crop_rows": 15404,
+  "pre_2016_exact_key_matches_to_district_source": 12827,
+  "area_agreement_within_0_1_percent_or_1_unit": 0.9137,
+  "production_agreement_within_0_1_percent_or_1_unit": 0.9034,
+  "matched_rows_with_100x_or_more_production_ratio": 83,
+  "decision": "Research archive only. State-constant soil and annual weather cannot be represented as measured values for each field or crop season; source units and some historical production values need reconciliation. No training or inference use."
+}

@@ -10,7 +10,7 @@ export default function PredictPage() {
   const [predicting, setPredicting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
-  const [formData, setFormData] = useState<Record<string, any>>({});
+  const [formData, setFormData] = useState<Record<string, string | number>>({});
   const [result, setResult] = useState<PredictionResponse | null>(null);
   const [feedbackSent, setFeedbackSent] = useState(false);
 
@@ -21,7 +21,7 @@ export default function PredictPage() {
         setMetadata(data);
         
         // Initialize default form data
-        const initialData: Record<string, any> = {};
+        const initialData: Record<string, string | number> = {};
         data.features.forEach(f => {
           if (f.kind === "category" && f.choices?.length) {
             initialData[f.name] = f.choices[0];
@@ -31,8 +31,8 @@ export default function PredictPage() {
           }
         });
         setFormData(initialData);
-      } catch (err: any) {
-        setError(err.message || "Failed to load model metadata.");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to load model metadata.");
       } finally {
         setLoading(false);
       }
@@ -56,12 +56,24 @@ export default function PredictPage() {
     setFeedbackSent(false);
 
     try {
-      // Create request payload matching API exactly
-      const payload = { ...formData } as PredictionRequest;
+      const payload: PredictionRequest = {
+        soil: String(formData.soil),
+        season: String(formData.season),
+        sown: String(formData.sown),
+        water_source: String(formData.water_source),
+        soil_ph: Number(formData.soil_ph),
+        crop_duration: Number(formData.crop_duration),
+        temperature: Number(formData.temperature),
+        water_required: Number(formData.water_required),
+        relative_humidity: Number(formData.relative_humidity),
+        nitrogen: Number(formData.nitrogen),
+        phosphorus: Number(formData.phosphorus),
+        potassium: Number(formData.potassium),
+      };
       const res = await predictCrop(payload);
       setResult(res);
-    } catch (err: any) {
-      setError(err.message || "Prediction failed.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Prediction failed.");
     } finally {
       setPredicting(false);
     }
@@ -72,7 +84,7 @@ export default function PredictPage() {
     try {
       await submitFeedback(result.prediction_id, { helpful });
       setFeedbackSent(true);
-    } catch (err: any) {
+    } catch {
       alert("Failed to submit feedback.");
     }
   };
@@ -113,7 +125,7 @@ export default function PredictPage() {
               {feature.kind === "category" ? (
                 <select
                   name={feature.name}
-                  value={formData[feature.name] || ""}
+                  value={formData[feature.name] ?? ""}
                   onChange={handleChange}
                   className="w-full border-slate-300 rounded-md shadow-sm focus:border-emerald-500 focus:ring-emerald-500 p-2 border"
                   required
@@ -126,7 +138,7 @@ export default function PredictPage() {
                 <input
                   type="number"
                   name={feature.name}
-                  value={formData[feature.name] || ""}
+                  value={formData[feature.name] ?? ""}
                   onChange={handleChange}
                   min={feature.minimum}
                   max={feature.maximum}

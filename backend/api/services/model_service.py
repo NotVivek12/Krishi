@@ -67,7 +67,7 @@ class ModelService:
 
     @property
     def is_loaded(self):
-        return self._model is not None and self._encoders is not None and self._scaler is not None
+        return self._model is not None and self._encoders is not None
 
     def _ensure_loaded(self):
         if self.is_loaded:
@@ -97,7 +97,7 @@ class ModelService:
                 scaler = joblib.load(self.scaler_path) if self.scaler_path else None
             except Exception as exc:
                 raise ModelArtifactError(
-                    "The crop recommendation model artifacts could not be loaded."
+                    "The legacy crop model artifacts could not be loaded."
                 ) from exc
 
             actual_features = list(
@@ -250,7 +250,8 @@ class ModelService:
             features.append(item)
 
         return {
-            "name": "AgriFL Federated DNN",
+            "name": "AgriFL Federated DNN"
+            if self.model_path.suffix == ".keras" else "RandomForestClassifier",
             "version": self._model_version,
             "status": "ready",
             "output_classes": len(self._encoders["CROPS"].classes_),

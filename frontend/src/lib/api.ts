@@ -42,7 +42,12 @@ async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> 
 }
 
 export async function getHealth(): Promise<HealthResponse> {
-  return fetchApi<HealthResponse>("/health/");
+  const backendUrl = API_URL.replace(/\/api\/?$/, "");
+  const response = await fetch(`${backendUrl}/health/`);
+  if (!response.ok) {
+    throw new ApiError(response.status, "Backend health check failed.");
+  }
+  return response.json() as Promise<HealthResponse>;
 }
 
 export async function getMetadata(): Promise<MetadataResponse> {

@@ -1,34 +1,46 @@
-# Backend Architecture
-
-The backend is a Django REST application with four main boundaries:
+# System architecture
 
 ```text
-HTTP request
-  -> validation and authentication
-  -> model service
-  -> Random Forest model + encoders
-  -> prediction persistence and response
+Browser form (seven measurements, optional state/district/season)
+  -> Django REST validation
+  -> source-range and combined-profile support checks
+  -> cross-validated classifier -> ranked crop labels + calibrated source-data check
+  -> optional regional evidence index -> historical cultivation records
+  -> response (authenticated selections and consented outcomes can be saved)
 ```
 
-`config/` owns environment-driven Django settings, routing, ASGI, and WSGI.
-`authentication/` owns registration, JWT login/rotation/logout, and profile
-access. `api/` owns request validation, prediction history, feedback, health,
-and model metadata. `api/services/model_service.py` is the only component that
-loads or calls the machine-learning artifacts.
+The primary model and historical index are independent. Historical records
+never alter classifier scores or ranks. This boundary prevents observed
+cultivation from being presented as a farm-specific suitability label.
 
-The model service loads artifacts lazily on the first health, metadata, or
-prediction request. It verifies the model's 12-feature order and required label
-encoders before declaring readiness. Category input is normalized and mapped
-back to the exact training vocabulary. Predictions are serialized through a
-lock because the persisted scikit-learn estimator is shared across request
-threads.
+## Main components
 
-Anonymous and authenticated callers can request predictions. Authenticated
-predictions are attached to the caller and become visible in that user's
-history. Object queries are user-scoped, preventing prediction IDs from being
-used to access another account's data.
+| Component | Responsibility |
+| --- | --- |
+| `frontend/templates/index.html`, `frontend/static/` | Responsive, accessible selection workspace, data limits, source links and copyable summary |
+| `backend/api/serializers.py` | Input shape, finite values, source-data range, profile support and location validation |
+| `backend/api/services/selection_service.py` | Load versioned model artifact, calculate scores and source-data uncertainty set, compare with per-crop training ranges |
+| `backend/api/services/regional_service.py` | Load compact historical index and find exact state/district/season records |
+| `ml/train_selection.py` | Check CSV checksum; compare five models on fit rows; calibrate on a separate split; evaluate on an untouched test; publish model and report |
+| `ml/build_regional_evidence.py` | Check historical CSV checksum and build mapped aggregation |
+| `backend/authentication/`, `backend/api/models.py` | JWT accounts, owned history, feedback and opt-in field outcomes |
 
-SQLite is the development and single-instance deployment database. A
-multi-instance deployment should use PostgreSQL and shared migrations. The
-model artifact is immutable application data and should be released together
-with its matching encoders.
+The model and index load lazily once per process. Artifact schemas and feature
+order are checked before serving. Classifier inference is locked across
+threads. `/health/` requires database, selection model and regional index;
+its database check also verifies that the outcome migration is applied.
+The older synthetic model is reported but is not part of primary readiness.
+
+Anonymous selections are processed without storing their measurements.
+Authenticated selections are attached to the requesting user; history and
+feedback queries are scoped to that user.
+An outcome can be submitted, updated, read or deleted only by the selection
+owner. It is explicitly self-reported and not part of automated training.
+
+The previous 12-feature synthetic model remains at `/api/predict/` for
+research compatibility. It is separate from the product's seven-feature
+selection endpoint and should not be used to claim farm-level performance.
+
+SQLite supports local and single-instance use. A horizontally scaled service
+needs a shared database such as PostgreSQL, deployment migrations, monitoring,
+and a field validation protocol before operational agronomic claims.

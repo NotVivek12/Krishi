@@ -14,8 +14,8 @@ export default function HistoryPage() {
       try {
         const data = await getPredictionHistory();
         setHistory(data);
-      } catch (err: any) {
-        setError(err.message || "Failed to load prediction history.");
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : "Failed to load prediction history.");
       } finally {
         setLoading(false);
       }

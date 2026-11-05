@@ -90,3 +90,13 @@ def test_users_cannot_read_or_review_each_others_predictions(
 
     assert detail.status_code == 404
     assert feedback.status_code == 404
+
+    api_client.force_authenticate(user=None)
+    assert api_client.get(
+        f"/api/predictions/{prediction.data['prediction_id']}/"
+    ).status_code == 401
+    assert api_client.post(
+        f"/api/predictions/{prediction.data['prediction_id']}/feedback/",
+        {"helpful": False},
+        format="json",
+    ).status_code == 404

@@ -1,0 +1,125 @@
+{
+  "title": "Crop Selection System \u2014 public dataset benchmark",
+  "model_version": "selection-c17c28512fd5",
+  "source": "https://figshare.com/articles/dataset/Crop_Recommendation_dataset/26308696",
+  "source_md5": "5e743dd4cf49f84d23a904cd51c9b5b8",
+  "source_sha256": "54a5a6e5408668e668667efc50de2fc867c1b875e0431b4f54dd331b0a109a4e",
+  "license": "CC BY 4.0",
+  "rows": 2200,
+  "classes": 22,
+  "fit_rows": 1540,
+  "calibration_rows": 330,
+  "test_rows": 330,
+  "split": "70% fit / 15% calibration / 15% untouched test; stratified, seeds 42 and 43",
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall"
+  ],
+  "scikit_learn_version": "1.7.1",
+  "model_selection": {
+    "criterion": "Highest five-fold macro F1 on fit rows; log loss breaks ties",
+    "five_fold_cv_seed": 17,
+    "candidates": {
+      "random_forest": {
+        "macro_f1_mean": 0.9928,
+        "macro_f1_std": 0.0052,
+        "accuracy_mean": 0.9929,
+        "log_loss_mean": 0.0834
+      },
+      "extra_trees": {
+        "macro_f1_mean": 0.9889,
+        "macro_f1_std": 0.0061,
+        "accuracy_mean": 0.989,
+        "log_loss_mean": 0.1903
+      },
+      "hist_gradient_boosting": {
+        "macro_f1_mean": 0.9928,
+        "macro_f1_std": 0.0056,
+        "accuracy_mean": 0.9929,
+        "log_loss_mean": 0.0353
+      },
+      "rbf_svc": {
+        "macro_f1_mean": 0.9876,
+        "macro_f1_std": 0.0038,
+        "accuracy_mean": 0.9877,
+        "log_loss_mean": 0.2007
+      },
+      "logistic": {
+        "macro_f1_mean": 0.9773,
+        "macro_f1_std": 0.0054,
+        "accuracy_mean": 0.9773,
+        "log_loss_mean": 0.1004
+      }
+    },
+    "selected": "hist_gradient_boosting"
+  },
+  "model": "hist_gradient_boosting",
+  "metrics": {
+    "accuracy": 0.9909,
+    "macro_f1": 0.9909,
+    "top_3_accuracy": 0.997,
+    "log_loss": 0.0219
+  },
+  "accuracy_wilson_95": [
+    0.9736,
+    0.9969
+  ],
+  "per_class_f1": {
+    "apple": 1.0,
+    "banana": 1.0,
+    "blackgram": 0.9333,
+    "chickpea": 1.0,
+    "coconut": 1.0,
+    "coffee": 1.0,
+    "cotton": 1.0,
+    "grapes": 1.0,
+    "jute": 0.9677,
+    "kidneybeans": 1.0,
+    "lentil": 1.0,
+    "maize": 0.9677,
+    "mango": 1.0,
+    "mothbeans": 1.0,
+    "mungbean": 1.0,
+    "muskmelon": 1.0,
+    "orange": 1.0,
+    "papaya": 1.0,
+    "pigeonpeas": 0.9655,
+    "pomegranate": 1.0,
+    "rice": 0.9655,
+    "watermelon": 1.0
+  },
+  "prediction_set": {
+    "method": "Split conformal, nonconformity = 1 - true-class model score",
+    "calibration_rows": 330,
+    "nominal_marginal_coverage": 0.95,
+    "threshold": 0.033017,
+    "test_marginal_coverage": 0.9788,
+    "test_mean_set_size": 0.9788,
+    "test_singleton_fraction": 0.9788,
+    "test_empty_fraction": 0.0212,
+    "test_accuracy_on_nonempty": 1.0,
+    "test_error_count_deferred": 3,
+    "scope": "Coverage assumes future examples exchangeable with the augmented source. It does not transfer to real farms or guarantee coverage for each crop or region."
+  },
+  "profile_support_check": {
+    "method": "Euclidean distance to nearest fit profile after fit-only standardization",
+    "threshold": 1.1035,
+    "threshold_basis": "99.5th percentile of fit leave-one-out nearest-neighbor distances",
+    "holdout_coverage": 1.0,
+    "holdout_supported_rows": 330,
+    "holdout_accuracy_on_supported": 0.9909,
+    "caveat": "This flags unusual combinations in the augmented source; it does not establish agronomic suitability."
+  },
+  "limitations": [
+    "The publisher describes this dataset as augmented; individual field measurements and harvest outcomes are not independently verified.",
+    "Cross-validation and the untouched test are from the same curated source; neither establishes performance across farms, regions or seasons.",
+    "Conformal set coverage applies only under exchangeability with this source and is marginal, not per-crop or farm-specific.",
+    "Class scores are uncalibrated ranking values, not probabilities of crop success or yield.",
+    "N, P and K units and the rainfall accumulation period are unspecified by the publisher."
+  ]
+}

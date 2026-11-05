@@ -7,8 +7,9 @@ services:
       DJANGO_SECRET_KEY: "${DJANGO_SECRET_KEY:?Set DJANGO_SECRET_KEY in .env}"
       DJANGO_DEBUG: "0"
       DJANGO_ALLOWED_HOSTS: "${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}"
+      DJANGO_SECURE_SSL_REDIRECT: "${DJANGO_SECURE_SSL_REDIRECT:-0}"
       CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-http://localhost:3000}"
-      DATABASE_PATH: "/app/data/db.sqlite3"
+      DATABASE_PATH: "/app/storage/db.sqlite3"
     command:
       - sh
       - -c
@@ -23,7 +24,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - backend-data:/app/data
+      - backend-data:/app/storage
     restart: unless-stopped
     healthcheck:
       test:
