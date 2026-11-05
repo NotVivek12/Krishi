@@ -90,7 +90,7 @@ class ModelService:
                 encoders = joblib.load(self.encoders_path)
             except Exception as exc:
                 raise ModelArtifactError(
-                    "The crop recommendation model artifacts could not be loaded."
+                    "The legacy crop model artifacts could not be loaded."
                 ) from exc
 
             actual_features = list(

@@ -1,0 +1,55 @@
+{
+  "title": "Nashik measured-soil candidate audit",
+  "source": "https://www.kaggle.com/datasets/daminijadhav2003/crop-predication-dataset-based-on-nashik-region",
+  "license": "CC0: Public Domain",
+  "source_sha256": "f8a4dd6f3f85edaf9a1038bf0ff75617e5917a2c8630a478290c8142d1258d37",
+  "rows": 1239,
+  "columns": [
+    "ph",
+    "EC",
+    "CaCO3",
+    "OC",
+    "N",
+    "P",
+    "K",
+    "label"
+  ],
+  "labels": {
+    "bajra": 101,
+    "cabbage": 101,
+    "cauliflower": 6,
+    "cotton": 84,
+    "grapes": 116,
+    "jowar": 102,
+    "maize": 101,
+    "onion": 34,
+    "pomegranate": 100,
+    "potato": 101,
+    "rice": 51,
+    "soybean": 85,
+    "sugarcane": 101,
+    "tomato": 55,
+    "wheat": 101
+  },
+  "label_count": 15,
+  "labels_shared_with_primary_model": [
+    "cotton",
+    "grapes",
+    "maize",
+    "pomegranate",
+    "rice"
+  ],
+  "ph_outside_0_14_count": 4,
+  "ph_outside_0_14_first_excel_rows": [
+    768,
+    792,
+    816,
+    840
+  ],
+  "missing_required_climate_columns": [
+    "temperature",
+    "humidity",
+    "rainfall"
+  ],
+  "deployment_decision": "Do not combine with the seven-input model: N/P/K units and measurement protocol are not aligned, required climate features are absent, and crop labels are not verified harvest outcomes."
+}

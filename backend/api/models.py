@@ -52,3 +52,57 @@ class PredictionFeedback(models.Model):
 
     def __str__(self):
         return f"Feedback for {self.prediction_id}"
+
+
+class SelectionOutcome(models.Model):
+    """A self-reported field outcome; never an automatically trusted label."""
+
+    class Status(models.TextChoices):
+        PLANTED = "planted", "Planted, awaiting harvest"
+        HARVESTED = "harvested", "Harvested"
+        FAILED = "failed", "Crop failed"
+
+    class SoilSource(models.TextChoices):
+        LAB = "lab_report", "Laboratory report"
+        SENSOR = "sensor", "Portable sensor"
+        ESTIMATE = "estimate", "Estimate"
+        UNKNOWN = "unknown", "Unknown"
+
+    class NutrientUnit(models.TextChoices):
+        KG_HA = "kg_ha", "kg per hectare"
+        MG_KG = "mg_kg", "mg per kg"
+        SOURCE_SCALE = "source_scale", "Source dataset scale"
+        UNKNOWN = "unknown", "Unknown"
+
+    class HarvestMethod(models.TextChoices):
+        WEIGHED = "weighed", "Weighed"
+        ESTIMATED = "estimated", "Estimated"
+        UNKNOWN = "unknown", "Unknown"
+
+    prediction = models.OneToOneField(
+        Prediction, on_delete=models.CASCADE, related_name="outcome"
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+        related_name="selection_outcomes",
+    )
+    planted_crop = models.CharField(max_length=120)
+    field_code = models.CharField(max_length=64)
+    soil_measurement_source = models.CharField(max_length=12, choices=SoilSource.choices)
+    nutrient_unit = models.CharField(max_length=12, choices=NutrientUnit.choices)
+    rainfall_period_days = models.PositiveSmallIntegerField(null=True, blank=True)
+    status = models.CharField(max_length=12, choices=Status.choices)
+    sowing_date = models.DateField()
+    harvest_date = models.DateField(null=True, blank=True)
+    area_hectares = models.DecimalField(max_digits=10, decimal_places=4)
+    harvest_kg = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
+    harvest_weight_method = models.CharField(max_length=12, choices=HarvestMethod.choices)
+    consent_for_research = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["status", "created_at"], name="api_outcome_status_idx")]
+
+    def __str__(self):
+        return f"{self.planted_crop} outcome for {self.prediction_id}"

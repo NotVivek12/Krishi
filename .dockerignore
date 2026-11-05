@@ -4,9 +4,12 @@
 **/*.pyc
 .pytest_cache
 .env
-data
-frontend
+**/*.sqlite3
+**/*.sqlite3-*
+backend/staticfiles
+data/raw
 reports
 ml/models/*
 !ml/models/random_forest_model.pkl
 !ml/models/encoders.pkl
+!ml/models/selection_model.joblib

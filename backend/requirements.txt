@@ -7,5 +7,6 @@ numpy>=2.0,<3
 pandas>=2.2,<4
 scikit-learn==1.7.1
 gunicorn>=23,<24
+whitenoise>=6.9,<7
 pytest>=8,<10
 pytest-django>=4.11,<5
