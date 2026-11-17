@@ -35,6 +35,12 @@ function setBusy(busy) {
   submitButton.querySelector('span').textContent = busy ? 'Matching field profile…' : 'Explore crop matches';
 }
 
+function formatModelScore(value) {
+  if (value >= 0.99995) return '>0.9999';
+  if (value < 0.00005) return '<0.0001';
+  return value.toFixed(4);
+}
+
 function renderResult(result, profile) {
   latestResult = result;
   latestProfile = profile;
@@ -67,13 +73,13 @@ function renderResult(result, profile) {
     const crop = document.createElement('strong');
     crop.textContent = `${candidate.rank.toString().padStart(2, '0')}  ${candidate.display_name}`;
     const score = document.createElement('span');
-    score.textContent = `Model score ${candidate.score.toFixed(2)}`;
+    score.textContent = `Model score ${formatModelScore(candidate.score)}`;
     heading.append(crop, score);
     const track = document.createElement('div');
     track.className = 'candidate-track';
     const fill = document.createElement('div');
     fill.className = 'candidate-fill';
-    fill.style.width = `${Math.max(1, candidate.score * 100)}%`;
+    fill.style.width = `${candidate.score * 100}%`;
     track.append(fill);
     row.append(heading, track);
     container.append(row);
@@ -110,7 +116,7 @@ function renderProfileComparison(rows) {
 document.getElementById('copy-result').addEventListener('click', async (event) => {
   if (!latestResult) return;
   const inputs = fieldNames.map(name => `${readable[name]}: ${latestProfile[name]}`).join(', ');
-  const candidates = latestResult.candidates.map(item => `${item.rank}. ${item.display_name} (model score ${item.score.toFixed(2)})`).join('\n');
+  const candidates = latestResult.candidates.map(item => `${item.rank}. ${item.display_name} (model score ${formatModelScore(item.score)})`).join('\n');
   const region = latestResult.regional_evidence;
   const regionalText = region
     ? `\nHistorical cultivation: ${region.district || region.state}, ${region.season}, records through ${region.year_max}.\n${region.crops.map(item => `${item.display_name}: ${item.observed ? `recorded in ${item.years_observed} years` : 'no matching record'}`).join('\n')}`

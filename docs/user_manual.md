@@ -32,9 +32,13 @@ check only describes profiles resembling the augmented training source and
 does not certify suitability for your field.
 
 The ranked values are classifier scores for crop labels, not estimated
-harvest-success probabilities. A historical record shows that a crop was
-reported in the selected area and season in 1997–2015. No record does not
-rule a crop out. Neither source estimates farm yield or profit.
+harvest-success probabilities. The model can assign a score very close to 1
+for a familiar source-data pattern; that is not a 100% chance of success on a
+farm. The display shows four decimal places and bounds extreme scores so
+rounding does not turn a near-1 score into 1.00. A historical record shows
+that a crop was reported in the selected area and season in 1997–2015. The
+absence of a record does not rule a crop out. Neither source estimates farm
+yield or profit.
 
 ## Before planting
 
