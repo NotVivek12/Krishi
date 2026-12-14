@@ -105,10 +105,38 @@ def test_unknown_prediction_fields_are_rejected(
     assert "Unknown fields: humidity" in str(response.data["non_field_errors"])
 
 
-def test_history_requires_authentication(api_client):
+def test_anonymous_history_lists_only_anonymous_predictions(
+    api_client,
+    django_user_model,
+    valid_prediction_payload,
+):
+    anon_prediction = api_client.post(
+        "/api/predict/",
+        valid_prediction_payload,
+        format="json",
+    )
+
+    user = django_user_model.objects.create_user(
+        username="private_grower",
+        password="Private-Grower-Passphrase-123!",
+    )
+    api_client.force_authenticate(user)
+    user_prediction = api_client.post(
+        "/api/predict/",
+        valid_prediction_payload,
+        format="json",
+    )
+    api_client.force_authenticate(user=None)
+
     response = api_client.get("/api/predictions/")
 
-    assert response.status_code == 401
+    assert anon_prediction.status_code == 200
+    assert user_prediction.status_code == 200
+    assert response.status_code == 200
+    assert response.data["count"] == 1
+    assert response.data["results"][0]["id"] == str(
+        anon_prediction.data["prediction_id"]
+    )
 
 
 def test_authenticated_prediction_appears_in_history(

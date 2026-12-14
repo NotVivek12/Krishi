@@ -203,10 +203,11 @@ class PredictView(APIView):
 
 class PredictionListView(generics.ListAPIView):
     serializer_class = PredictionSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = [AllowAny]
 
     def get_queryset(self):
-        return Prediction.objects.filter(user=self.request.user).select_related(
+        owner = self.request.user if self.request.user.is_authenticated else None
+        return Prediction.objects.filter(user=owner).select_related(
             "feedback", "outcome"
         )
 

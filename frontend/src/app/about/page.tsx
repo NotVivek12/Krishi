@@ -2,7 +2,7 @@ export default function AboutPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-8 bg-white p-8 rounded-lg shadow-sm border border-slate-200">
       <header className="border-b pb-6">
-        <h1 className="text-3xl font-bold text-slate-800">About AgriFL</h1>
+        <h1 className="text-3xl font-bold text-slate-800">About Krishi</h1>
         <p className="text-slate-600 mt-2 text-lg">
           Privacy-Preserving Intelligent Crop Recommendation using Federated Learning
         </p>
@@ -10,7 +10,7 @@ export default function AboutPage() {
 
       <section className="space-y-4 text-slate-700 leading-relaxed">
         <p>
-          AgriFL is a final year project that uses agricultural parameters to recommend suitable crops while exploring privacy-preserving Federated Learning.
+          Krishi is a final year project that uses agricultural parameters to recommend suitable crops while exploring privacy-preserving Federated Learning.
         </p>
         
         <h2 className="text-xl font-semibold text-slate-800 pt-4">System Architecture</h2>

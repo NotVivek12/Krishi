@@ -6,7 +6,7 @@ import Link from "next/link";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AgriFL - Crop Recommendation",
+  title: "Krishi - Crop Recommendation",
   description: "Privacy-Preserving Intelligent Crop Recommendation using Federated Learning",
 };
 
@@ -21,7 +21,7 @@ export default function RootLayout({
         <nav className="bg-emerald-700 text-white shadow-md">
           <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
             <Link href="/" className="text-xl font-bold tracking-tight">
-              AgriFL <span className="font-light text-emerald-200 text-sm hidden sm:inline ml-2">Federated Crop Recommender</span>
+              Krishi <span className="font-light text-emerald-200 text-sm hidden sm:inline ml-2">Federated Crop Recommender</span>
             </Link>
             <div className="space-x-6 text-sm font-medium">
               <Link href="/" className="hover:text-emerald-200 transition-colors">Dashboard</Link>
@@ -35,7 +35,7 @@ export default function RootLayout({
           {children}
         </main>
         <footer className="bg-white border-t py-6 text-center text-sm text-slate-500">
-          <p>AgriFL Final Year Project &copy; {new Date().getFullYear()}</p>
+          <p>Krishi Final Year Project &copy; {new Date().getFullYear()}</p>
         </footer>
       </body>
     </html>

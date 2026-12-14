@@ -61,14 +61,18 @@ export async function predictCrop(payload: PredictionRequest): Promise<Predictio
   });
 }
 
-// In a real application, we would pass auth tokens here if using authentication.
-// For this frontend without auth configured, the backend might reject this, 
-// so we need to see how the backend handles anonymous history/feedback, or if we mock a user.
-// The backend requires IsAuthenticated for /predictions/ and /feedback/, which means we might need a token.
-// Let's implement the API calls, but we may need to bypass auth if it's a simple project frontend,
-// or just send requests and handle 403s.
+interface PaginatedResponse<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
 export async function getPredictionHistory(): Promise<PredictionHistoryItem[]> {
-  return fetchApi<PredictionHistoryItem[]>("/predictions/");
+  const data = await fetchApi<
+    PredictionHistoryItem[] | PaginatedResponse<PredictionHistoryItem>
+  >("/predictions/");
+  return Array.isArray(data) ? data : data.results;
 }
 
 export async function submitFeedback(predictionId: string, payload: FeedbackRequest): Promise<FeedbackResponse> {

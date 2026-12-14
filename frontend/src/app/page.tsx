@@ -35,7 +35,7 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-800">AgriFL Dashboard</h1>
+        <h1 className="text-3xl font-bold text-slate-800">Krishi Dashboard</h1>
         <p className="text-slate-600 mt-2">Privacy-Preserving Intelligent Crop Recommendation using Federated Learning</p>
       </header>
 
